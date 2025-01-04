@@ -49,7 +49,7 @@ jobs:
 
       # Step 2: Install sshpass to enable password-based authentication
       - name: Install sshpass
-        run: sudo apt-get install -y sshpass
+        run: apt-get install -y sshpass
 
       # Step 3: Deploy to the server
       - name: Deploy to Server
@@ -60,8 +60,8 @@ jobs:
         run: |
           sshpass -p $PASSWORD ssh -o StrictHostKeyChecking=no $USER@$SERVER << 'EOF'
             cd /home/kbiz/Downloads/Flask/help-desk-system/help-desk-system/help-desk-system
-            sudo docker stop flask-helpdesk || true
-            sudo docker rm flask-helpdesk || true
-            sudo docker pull testingkbiz/flask-helpdesk:latest
-            sudo docker run -d --name flask-helpdesk -p 5000:5000 testingkbiz/flask-helpdesk:latest
+            docker stop flask-helpdesk || true
+            docker rm flask-helpdesk || true
+            docker pull testingkbiz/flask-helpdesk:latest
+            docker run -d --name flask-helpdesk -p 5000:5000 testingkbiz/flask-helpdesk:latest
           EOF
