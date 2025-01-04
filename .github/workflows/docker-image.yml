@@ -60,8 +60,8 @@ jobs:
         run: |
           sshpass -p $PASSWORD ssh -o StrictHostKeyChecking=no $USER@$SERVER << 'EOF'
             cd /home/kbiz/Downloads/Flask/help-desk-system/help-desk-system/help-desk-system  # Replace with your actual project directory on the server
-            docker stop help-desk-system || true
-            docker rm help-desk-system || true
-            docker pull help-desk-system:latest
-            docker run -d --name help-desk-system -p 5000:5000 help-desk-system
+            docker stop testingkbiz/flask-helpdesk || true
+            docker rm testingkbiz/flask-helpdesk || true
+            docker pull testingkbiz/flask-helpdesk:latest
+            docker run -d --name testingkbiz/flask-helpdesk -p 5000:5000 testingkbiz/flask-helpdesk
           EOF
