@@ -59,9 +59,9 @@ jobs:
           PASSWORD: ${{ secrets.PASSWORD }}
         run: |
           sshpass -p $PASSWORD ssh -o StrictHostKeyChecking=no $USER@$SERVER << 'EOF'
-            cd /home/kbiz/Downloads/Flask/help-desk-system/help-desk-system/help-desk-system  # Replace with your actual project directory on the server
-            docker stop testingkbiz/flask-helpdesk || true
-            docker rm testingkbiz/flask-helpdesk || true
-            docker pull testingkbiz/flask-helpdesk:latest
-            docker run -d --name testingkbiz/flask-helpdesk -p 5000:5000 testingkbiz/flask-helpdesk
-          EOF
+      cd /home/kbiz/Downloads/Flask/help-desk-system/help-desk-system/help-desk-system
+      sudo docker stop flask-helpdesk || true
+      sudo docker rm flask-helpdesk || true
+      sudo docker pull testingkbiz/flask-helpdesk:latest
+      sudo docker run -d --name flask-helpdesk -p 5000:5000 testingkbiz/flask-helpdesk:latest
+    EOF
