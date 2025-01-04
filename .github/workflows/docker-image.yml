@@ -2,9 +2,9 @@ name: CI/CD Workflow for Help Desk System
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
   pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
 
 jobs:
   build:
@@ -59,9 +59,9 @@ jobs:
           PASSWORD: ${{ secrets.PASSWORD }}
         run: |
           sshpass -p $PASSWORD ssh -o StrictHostKeyChecking=no $USER@$SERVER << 'EOF'
-      cd /home/kbiz/Downloads/Flask/help-desk-system/help-desk-system/help-desk-system
-      sudo docker stop flask-helpdesk || true
-      sudo docker rm flask-helpdesk || true
-      sudo docker pull testingkbiz/flask-helpdesk:latest
-      sudo docker run -d --name flask-helpdesk -p 5000:5000 testingkbiz/flask-helpdesk:latest
-    EOF
+            cd /home/kbiz/Downloads/Flask/help-desk-system/help-desk-system/help-desk-system
+            sudo docker stop flask-helpdesk || true
+            sudo docker rm flask-helpdesk || true
+            sudo docker pull testingkbiz/flask-helpdesk:latest
+            sudo docker run -d --name flask-helpdesk -p 5000:5000 testingkbiz/flask-helpdesk:latest
+          EOF
