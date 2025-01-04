@@ -49,7 +49,7 @@ jobs:
 
       # Step 2: Install sshpass to enable password-based authentication
       - name: Install sshpass
-        run: apt-get install -y sshpass
+        run: sudo apt-get install -y sshpass
 
       # Step 3: Deploy to the server
       - name: Deploy to Server
