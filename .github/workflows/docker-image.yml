@@ -56,6 +56,7 @@ jobs:
           ssh-keyscan -H ${{ secrets.SERVER }} >> ~/.ssh/known_hosts
 
       # Step 3: Deploy to the server
+      - name: Deploy to Server
         env:
           SERVER: ${{ secrets.SERVER }}
           USER: ${{ secrets.USER }}
