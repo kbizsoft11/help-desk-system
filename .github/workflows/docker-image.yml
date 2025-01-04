@@ -38,7 +38,7 @@ jobs:
         working-directory: help-desk-system
         run: docker build . --file Dockerfile --tag help-desk-system:$(date +%s)
 
-  deploy:
+     deploy:
     runs-on: ubuntu-latest
     needs: build
 
@@ -47,17 +47,23 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      # Step 2: Deploy to the server
-      - name: Deploy to Server
+      # Step 2: Set up SSH key for deployment
+      - name: Set up SSH key
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.DEPLOYMENT_SERVER_SSH_KEY }}" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -H ${{ secrets.SERVER }} >> ~/.ssh/known_hosts
+
+      # Step 3: Deploy to the server
         env:
-          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
           SERVER: ${{ secrets.SERVER }}
           USER: ${{ secrets.USER }}
         run: |
           ssh -i ~/.ssh/id_rsa $USER@$SERVER << 'EOF'
-          cd /path/to/deployment/directory
-          docker stop help-desk-system || true
-          docker rm help-desk-system || true
-          docker pull help-desk-system:latest
-          docker run -d --name help-desk-system -p 5000:5000 help-desk-system
+            cd /Downloads/Flask/help-desk-system/help-desk-system/help-desk-system  # Replace with your actual project directory on the server
+            docker stop help-desk-system || true
+            docker rm help-desk-system || true
+            docker pull help-desk-system:latest
+            docker run -d --name help-desk-system -p 5000:5000 help-desk-system
           EOF
