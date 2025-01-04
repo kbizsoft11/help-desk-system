@@ -47,22 +47,19 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      # Step 2: Set up SSH key for deployment
-      - name: Set up SSH key
-        run: |
-          mkdir -p ~/.ssh
-          echo "${{ secrets.DEPLOYMENT_SERVER_SSH_KEY }}" > ~/.ssh/id_rsa
-          chmod 600 ~/.ssh/id_rsa
-          ssh-keyscan -H ${{ secrets.SERVER }} >> ~/.ssh/known_hosts
+      # Step 2: Install sshpass to enable password-based authentication
+      - name: Install sshpass
+        run: sudo apt-get install -y sshpass
 
       # Step 3: Deploy to the server
       - name: Deploy to Server
         env:
           SERVER: ${{ secrets.SERVER }}
           USER: ${{ secrets.USER }}
+          PASSWORD: ${{ secrets.PASSWORD }}
         run: |
-          ssh -i ~/.ssh/id_rsa $USER@$SERVER << 'EOF'
-            cd home/kbiz/Downloads/Flask/help-desk-system/help-desk-system/help-desk-system  # Replace with your actual project directory on the server
+          sshpass -p $PASSWORD ssh -o StrictHostKeyChecking=no $USER@$SERVER << 'EOF'
+            cd /home/kbiz/Downloads/Flask/help-desk-system/help-desk-system/help-desk-system  # Replace with your actual project directory on the server
             docker stop help-desk-system || true
             docker rm help-desk-system || true
             docker pull help-desk-system:latest
